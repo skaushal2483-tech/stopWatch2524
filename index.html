@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StopWatch</title>
+
+    <style>
+        .grid {
+            display: grid;
+            place-items: center;
+            height: 100vh;
+        }
+
+        .outer {
+            background-color: black;
+            height: 300px;
+            width: 300px;
+            border-radius: 20%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 50px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: goldenrod;
+            height: 40px;
+            width: 60px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        .display {
+            color: white;
+            font-size: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Stop-Watch</h3>
+
+    <div class="grid">
+        <div class="outer">
+
+            <div class="display" id="display">
+                00:00:00:00
+            </div>
+
+            <div class="buttons">
+                <button class="btn" id="start">Start</button>
+                <button class="btn" id="stop">Stop</button>
+                <button class="btn" id="reset">Reset</button>
+                <button class="btn" id="lap">Lap</button>
+            </div>
+
+        </div>
+    </div>
+    <ul id="list"></ul>
+
+    <script>
+
+        const start = document.getElementById("start");
+        const stop = document.getElementById("stop");
+        const reset = document.getElementById("reset");
+        const lap = document.getElementById("lap");
+        const display = document.getElementById("display");
+        const ul = document.getElementById("list");
+        let milliseconds = 0;
+        let timer = null;
+
+        function timeCalc(ms) {
+
+            let hours = Math.floor(ms / 3600000);
+
+            let mins = Math.floor((ms % 3600000) / 60000);
+
+            let secs = Math.floor((ms % 60000) / 1000);
+
+            let milli = Math.floor((ms % 1000) / 10);
+
+            return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}:${String(milli).padStart(2, "0")}`;
+
+        }
+
+        function updateDisplay() {
+            display.textContent = timeCalc(milliseconds);
+        }
+
+        start.addEventListener("click", () => {
+
+            if (timer !== null)
+                return;
+
+            timer = setInterval(() => {
+
+                milliseconds += 10;
+
+                updateDisplay();
+
+            }, 10);
+
+        });
+
+        stop.addEventListener("click", () => {
+
+            clearInterval(timer);
+
+            timer = null;
+
+        });
+
+        reset.addEventListener("click", () => {
+
+            clearInterval(timer);
+
+            timer = null;
+
+            milliseconds = 0;
+
+            updateDisplay();
+
+        });
+
+        lap.addEventListener("click", () => {
+            let div = document.createElement("div");
+            div.style.width = "300px";
+            div.style.backgroundColor = "black";
+            div.style.color = "goldenrod";
+            div.style.height = "50px"
+            div.style.fontSize = "40px"
+            div.style.borderRadius = "30%"
+            div.style.border = "none"
+            div.style.textAlign = "center"
+            let li = document.createElement("li");
+            li.innerText = timeCalc(milliseconds);
+            div.appendChild(li);
+            ul.appendChild(div);
+        });
+
+        updateDisplay();
+
+    </script>
+
+</body>
+
+</html>
